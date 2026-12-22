@@ -3,141 +3,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CloudVault | Amazon S3 Portfolio</title>
+<title>CloudVault | Cloud Storage Dashboard</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#14284c}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#10264b;color:white;padding:25px 15px;flex-shrink:0}
-.logo{text-align:center;font-size:30px;font-weight:bold;color:#fff}
-.logo span{color:#ff9900}
-.brand{text-align:center;color:#c8d8f5;margin:10px 0 35px}
-nav a{display:block;padding:14px;color:white;text-decoration:none;border-radius:9px;margin:6px 0;font-weight:bold}
-nav a:hover,nav a.active{background:#246fe5}
-main{flex:1;padding:24px;min-width:0}
-.top{text-align:right;font-weight:bold;margin-bottom:18px}
-.hero{background:linear-gradient(110deg,#10264b,#075bb4);color:white;padding:35px;border-radius:16px}
-.hero h1{font-size:35px;margin:0 0 10px}
-.hero p{font-size:18px;line-height:1.5}
-.hero button{background:#ff9900;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
-.card{background:white;padding:22px 14px;border-radius:13px;text-align:center;border:1px solid #dce5f3;box-shadow:0 4px 12px #14284c0d}
-.icon{font-size:34px}
-.card h3{margin:10px 0}
-.card p{color:#5b6b83;line-height:1.5;font-size:14px}
-.section{background:white;padding:22px;border-radius:13px;margin:18px 0;border:1px solid #dce5f3;scroll-margin-top:15px}
-.section h2{margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.tag{display:inline-block;background:#eaf2ff;padding:8px 12px;border-radius:20px;margin:5px;font-size:13px;font-weight:bold}
-.note{background:#fff4dd;border-left:4px solid #ff9900;padding:13px;border-radius:7px;line-height:1.6}
-ul{line-height:1.9}
-footer{background:#10264b;color:white;text-align:center;padding:20px;margin:20px -24px -24px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){
-.layout{display:block}.sidebar{width:100%;padding:15px}
-nav{display:flex;overflow-x:auto}nav a{white-space:nowrap}
-main{padding:12px}.hero{padding:22px}.hero h1{font-size:27px}
-.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
-footer{margin:20px -12px -12px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080d19;
+  --panel:#111a2b;
+  --panel2:#152139;
+  --blue:#4b8cff;
+  --cyan:#42d9ef;
+  --text:#edf3ff;
+  --muted:#8796b2;
+  --border:rgba(148,170,210,.13);
 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;flex-shrink:0;
+  background:#0c1424;
+  border-right:1px solid var(--border);
+  padding:25px 16px;
+  position:fixed;inset:0 auto 0 0;
+  z-index:5;transition:.3s;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 10px 32px}
+.logo{
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(135deg,#3279ff,#34d9ef);
+  box-shadow:0 0 25px #3279ff55;
+}
+.brand h2{font-size:19px;letter-spacing:-.7px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nav-label{font-size:10px;color:#647590;letter-spacing:1.5px;padding:12px 12px}
+.nav-item{
+  display:flex;align-items:center;gap:13px;
+  width:100%;padding:12px 13px;margin:4px 0;
+  border:0;border-radius:10px;background:transparent;
+  color:#9eacc5;text-align:left;font-size:13px;
+  transition:.2s;
+}
+.nav-item:hover,.nav-item.active{
+  background:linear-gradient(90deg,#2676ff28,#2676ff08);
+  color:white;
+}
+.nav-item.active{border-left:3px solid var(--blue)}
+.nav-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{
+  position:absolute;bottom:22px;left:18px;right:18px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:14px;border-radius:13px;
+}
+.sidebar-bottom small{color:var(--muted)}
+.sidebar-bottom strong{display:block;font-size:12px;margin-top:6px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:15px}
+.menu-btn{display:none}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.7px;margin-bottom:9px}
+h1{font-size:27px;letter-spacing:-1px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:8px}
+.top-right{display:flex;align-items:center;gap:12px}
+.status{
+  border:1px solid #28c88c44;background:#28c88c12;
+  color:#48dca6;padding:9px 13px;border-radius:30px;font-size:11px;
+}
+.avatar{
+  width:37px;height:37px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#367bff,#34cbdc);
+  font-weight:700;font-size:13px;
+}
+.page{display:none;animation:fade .3s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{
+  background:linear-gradient(115deg,#142d59,#173d76 60%,#16445d);
+  border:1px solid #5a9aff36;border-radius:19px;
+  padding:29px 30px;position:relative;overflow:hidden;
+  margin-bottom:24px;
+}
+.hero:after{
+  content:"☁";position:absolute;right:45px;top:-40px;
+  font-size:190px;color:#ffffff0b;
+}
+.hero h2{font-size:23px;max-width:440px;line-height:1.4}
+.hero p{font-size:12px;color:#c1d7fa;margin-top:10px;line-height:1.8;max-width:470px}
+.hero button{
+  margin-top:20px;background:white;color:#1553a5;
+  border:0;border-radius:9px;padding:11px 16px;
+  font-weight:700;font-size:11px;
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:19px;min-width:0;
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:#438bff1b;display:grid;place-items:center;font-size:17px;
+}
+.stat-label{font-size:11px;color:var(--muted);margin-top:17px}
+.stat-value{font-size:24px;font-weight:700;margin-top:7px}
+.stat-note{font-size:10px;color:#4cdaa7;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.section-head h3{font-size:15px}
+.section-head span{font-size:11px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:22px}
+.storage-bar{height:10px;background:#26354e;border-radius:20px;overflow:hidden;margin:20px 0}
+.storage-bar div{height:100%;width:68%;background:linear-gradient(90deg,#367dff,#35d8e9);border-radius:20px}
+.storage-info{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:17px;margin-top:22px;font-size:10px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.activity-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.activity-row:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:10px;background:#347eff19;display:grid;place-items:center}
+.activity-row strong{font-size:11px;display:block}
+.activity-row small{color:var(--muted);font-size:10px;display:block;margin-top:5px}
+.activity-row time{margin-left:auto;font-size:10px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;color:var(--muted);font-size:10px;font-weight:500;padding:13px;border-bottom:1px solid var(--border)}
+td{font-size:11px;padding:15px 13px;border-bottom:1px solid var(--border)}
+.tag{padding:5px 9px;border-radius:20px;font-size:9px;background:#27c98b18;color:#48dca6}
+.tag.blue{background:#438bff20;color:#78adff}
+.tag.orange{background:#f3a53b19;color:#f7bd69}
+.content-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:18px}
+.content-card h3{font-size:15px;margin-bottom:9px}
+.content-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:19px}
+.feature .big{font-size:25px}
+.feature h4{font-size:12px;margin:12px 0 7px}
+.feature p{font-size:10px;color:var(--muted);line-height:1.7}
+.action-btn{
+  padding:10px 15px;border:1px solid #4b8cff55;
+  background:#3279ff20;color:#9bc1ff;border-radius:9px;font-size:11px;
+}
+.action-btn:hover{background:#3279ff42}
+.primary-btn{
+  padding:10px 16px;border:0;background:linear-gradient(90deg,#377dff,#35bde5);
+  color:white;border-radius:9px;font-size:11px;font-weight:700;
+}
+input[type=file]{display:none}
+.notice{background:#f2ad3510;border:1px solid #f2ad3530;color:#eac27e;padding:13px;border-radius:10px;font-size:11px;line-height:1.7;margin-top:17px}
+footer{text-align:center;color:#63738f;font-size:10px;padding:25px 0}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%;padding:20px 16px}
+ .menu-btn{display:block;background:var(--panel);color:white;border:1px solid var(--border);padding:9px 12px;border-radius:8px}
+ .topbar{align-items:flex-start}
+ h1{font-size:22px}
+ .two-col{grid-template-columns:1fr}
+ .feature-grid{grid-template-columns:1fr}
+ .hero{padding:23px 20px}
+ .hero h2{font-size:20px}
+ .hero:after{right:-25px;font-size:140px}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.status{display:none}}
 </style>
 </head>
 <body>
 <div class="layout">
-<aside class="sidebar">
-<div class="logo">☁ Cloud<span>Vault</span></div>
-<div class="brand">Amazon S3 & Cloud Storage</div>
-<nav>
-<a class="active" href="#dashboard">🏠 Dashboard</a>
-<a href="#buckets">🪣 S3 Buckets</a>
-<a href="#objects">📁 Objects</a>
-<a href="#storage">💾 Storage Classes</a>
-<a href="#access">🔐 Access Control</a>
-<a href="#hosting">🌐 Website Hosting</a>
-<a href="#evidence">📄 Documentation</a>
-</nav>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">☁</div>
+    <div><h2>CloudVault</h2><small>CLOUD STORAGE PLATFORM</small></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+  <button class="nav-item" data-page="buckets"><span class="nav-icon">▣</span> S3 Buckets</button>
+  <button class="nav-item" data-page="objects"><span class="nav-icon">▤</span> Objects</button>
+  <button class="nav-item" data-page="storage"><span class="nav-icon">◈</span> Storage Classes</button>
+  <div class="nav-label">SECURITY & DEPLOYMENT</div>
+  <button class="nav-item" data-page="security"><span class="nav-icon">⬡</span> Access Control</button>
+  <button class="nav-item" data-page="hosting"><span class="nav-icon">◉</span> Website Hosting</button>
+  <div class="nav-label">RESOURCES</div>
+  <button class="nav-item" data-page="docs"><span class="nav-icon">▧</span> Documentation</button>
+  <div class="sidebar-bottom">
+    <small>PROJECT STATUS</small>
+    <strong>CloudVault Learning Demo</strong>
+    <small style="color:#4cdaa7;margin-top:8px;display:block">● Interface Ready</small>
+  </div>
 </aside>
 
-<main>
-<div class="top">👤 Lathika Sri</div>
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div><div class="eyebrow">CLOUD MANAGEMENT / OVERVIEW</div><h1 id="pageTitle">Dashboard Overview</h1>
+      <p class="subtitle">Welcome to your CloudVault workspace.</p></div>
+    </div>
+    <div class="top-right"><span class="status">● Demo Environment</span><div class="avatar">JL</div></div>
+  </header>
 
-<section class="hero" id="dashboard">
-<h1>Welcome to CloudVault! ☁</h1>
-<p>Explore Amazon S3, secure cloud storage, object management and static website hosting.</p>
-<button onclick="document.getElementById('buckets').scrollIntoView({behavior:'smooth'})">Explore S3 →</button>
-</section>
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="eyebrow">YOUR CLOUD. YOUR CONTROL.</div>
+      <h2>Manage your cloud storage with clarity and confidence.</h2>
+      <p>Explore Amazon S3 concepts, storage classes, object management and cloud security in one beautifully organized workspace.</p>
+      <button onclick="showPage('buckets')">Explore S3 Buckets →</button>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="stat-top"><span class="stat-icon">▣</span><span class="tag blue">Demo</span></div><div class="stat-label">Total Buckets</div><div class="stat-value">04</div><div class="stat-note">Sample dashboard data</div></div>
+      <div class="card"><div class="stat-top"><span class="stat-icon">▤</span><span class="tag blue">Demo</span></div><div class="stat-label">Stored Objects</div><div class="stat-value">128</div><div class="stat-note">Illustrative object count</div></div>
+      <div class="card"><div class="stat-top"><span class="stat-icon">◈</span><span class="tag">Learning</span></div><div class="stat-label">Storage Classes</div><div class="stat-value">07</div><div class="stat-note">S3 concepts covered</div></div>
+      <div class="card"><div class="stat-top"><span class="stat-icon">⬡</span><span class="tag">Learning</span></div><div class="stat-label">Security Topics</div><div class="stat-value">04</div><div class="stat-note">Access control concepts</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="section-head"><h3>Storage Overview</h3><span>Illustrative data</span></div>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:29px">68%</strong><span style="font-size:11px;color:var(--muted)">sample utilization</span></div>
+        <div class="storage-bar"><div></div></div>
+        <div class="storage-info"><span>Sample used storage</span><strong style="color:white">680 GB</strong></div>
+        <div class="storage-info" style="margin-top:8px"><span>Sample capacity</span><strong style="color:white">1 TB</strong></div>
+        <div class="legend"><span><i class="dot" style="background:#438bff"></i>Used</span><span><i class="dot" style="background:#26354e"></i>Available</span></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h3>Recent Activity</h3><span>Demo events</span></div>
+        <div class="activity-row"><span class="activity-icon">☁</span><div><strong>Bucket concepts reviewed</strong><small>S3 learning section</small></div><time>Today</time></div>
+        <div class="activity-row"><span class="activity-icon">▤</span><div><strong>Object management</strong><small>Documentation prepared</small></div><time>Today</time></div>
+        <div class="activity-row"><span class="activity-icon">⬡</span><div><strong>Security guide</strong><small>Access control concepts</small></div><time>Today</time></div>
+      </div>
+    </div>
+    <div class="section-head"><h3>Explore Cloud Services</h3><span>Quick navigation</span></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="big">🪣</div><h4>Bucket Management</h4><p>Understand buckets, regions and configurations.</p></div>
+      <div class="feature"><div class="big">📦</div><h4>Object Storage</h4><p>Learn about object keys, metadata and uploads.</p></div>
+      <div class="feature"><div class="big">🛡️</div><h4>Cloud Security</h4><p>Explore IAM, bucket policies and access protection.</p></div>
+    </div>
+  </section>
 
-<section class="cards">
-<div class="card"><div class="icon">🪣</div><h3>S3 Buckets</h3><p>Learn how buckets organize cloud objects.</p></div>
-<div class="card"><div class="icon">📁</div><h3>Objects</h3><p>Understand files, keys and metadata.</p></div>
-<div class="card"><div class="icon">💾</div><h3>Storage Classes</h3><p>Choose storage based on access needs.</p></div>
-<div class="card"><div class="icon">🔐</div><h3>Access Control</h3><p>Explore secure permissions and policies.</p></div>
-</section>
+  <section class="page" id="buckets">
+    <div class="content-card">
+      <div class="section-head"><h3>Amazon S3 Buckets</h3><span class="tag blue">Learning Demo</span></div>
+      <p>An S3 bucket is a container for storing objects in Amazon Simple Storage Service. Bucket names must be globally unique.</p>
+    </div>
+    <div class="card">
+      <div class="section-head"><h3>Sample Bucket Inventory</h3><span>Illustrative records</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>BUCKET NAME</th><th>REGION</th><th>VERSIONING</th><th>STATUS</th></tr></thead>
+        <tbody>
+          <tr><td>cloudvault-assets-demo</td><td>Asia Pacific</td><td>Enabled</td><td><span class="tag">Sample</span></td></tr>
+          <tr><td>cloudvault-backup-demo</td><td>US East</td><td>Disabled</td><td><span class="tag blue">Sample</span></td></tr>
+          <tr><td>cloudvault-website-demo</td><td>Asia Pacific</td><td>Enabled</td><td><span class="tag">Sample</span></td></tr>
+          <tr><td>cloudvault-data-demo</td><td>Europe</td><td>Disabled</td><td><span class="tag orange">Sample</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="notice">These are illustrative sample records. This website is not connected to an actual AWS account or S3 bucket.</div>
+  </section>
 
-<div class="grid">
-<section class="section" id="buckets">
-<h2>🪣 Amazon S3 Buckets</h2>
-<p>Amazon Simple Storage Service (S3) is an object storage service. A bucket is a container used to store objects.</p>
-<span class="tag">Bucket Name</span><span class="tag">AWS Region</span><span class="tag">Versioning</span>
-</section>
+  <section class="page" id="objects">
+    <div class="content-card">
+      <div class="section-head"><h3>Object Management</h3><span class="tag blue">Interactive Demo</span></div>
+      <p>Objects are the files and data stored inside S3 buckets. Select a file below to preview its name in this demo interface.</p>
+      <div style="margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <label for="fileInput" class="primary-btn">＋ Choose a File</label>
+        <input type="file" id="fileInput">
+        <span id="fileName" style="font-size:11px;color:var(--muted)">No file selected</span>
+      </div>
+      <div class="notice">Demo only: selecting a file does not upload it to Amazon S3. Actual AWS upload requires an S3 account and configured access.</div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:16px">Sample Object Properties</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>OBJECT KEY</th><th>TYPE</th><th>STORAGE CLASS</th></tr></thead>
+        <tbody><tr><td>images/banner.png</td><td>PNG</td><td>Standard</td></tr>
+        <tr><td>documents/guide.pdf</td><td>PDF</td><td>Standard-IA</td></tr>
+        <tr><td>backups/archive.zip</td><td>ZIP</td><td>Glacier</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
 
-<section class="section" id="objects">
-<h2>📁 S3 Objects</h2>
-<p>An object is the data stored in S3. It includes the file data, object key and metadata.</p>
-<ul><li>Images and documents</li><li>Videos and backups</li><li>Website files</li></ul>
-</section>
-</div>
+  <section class="page" id="storage">
+    <div class="content-card"><h3>Amazon S3 Storage Classes</h3><p>Choose a storage class based on access frequency, retrieval speed, availability and cost.</p></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="big">⚡</div><h4>S3 Standard</h4><p>For frequently accessed data requiring fast access.</p></div>
+      <div class="feature"><div class="big">🧠</div><h4>Intelligent-Tiering</h4><p>Automatically moves data between access tiers based on usage.</p></div>
+      <div class="feature"><div class="big">📁</div><h4>Standard-IA</h4><p>For infrequently accessed data that needs rapid access.</p></div>
+      <div class="feature"><div class="big">📦</div><h4>One Zone-IA</h4><p>For infrequently accessed data stored in one Availability Zone.</p></div>
+      <div class="feature"><div class="big">❄️</div><h4>Glacier Instant Retrieval</h4><p>Archive storage with instant retrieval.</p></div>
+      <div class="feature"><div class="big">🗄️</div><h4>Glacier Flexible Retrieval</h4><p>Archive storage with flexible retrieval times.</p></div>
+      <div class="feature"><div class="big">🏛️</div><h4>Glacier Deep Archive</h4><p>Long-term archival for rarely accessed data.</p></div>
+    </div>
+  </section>
 
-<section class="section" id="storage">
-<h2>💾 Amazon S3 Storage Classes</h2>
-<p>Different storage classes help balance access frequency, availability and storage cost.</p>
-<ul>
-<li><b>S3 Standard:</b> Frequently accessed data.</li>
-<li><b>S3 Intelligent-Tiering:</b> Data with changing access patterns.</li>
-<li><b>S3 Standard-IA:</b> Infrequently accessed data.</li>
-<li><b>S3 One Zone-IA:</b> Infrequently accessed, re-creatable data stored in one Availability Zone.</li>
-<li><b>S3 Glacier Instant Retrieval:</b> Archive data needing immediate access.</li>
-<li><b>S3 Glacier Flexible Retrieval:</b> Archive data with flexible retrieval times.</li>
-<li><b>S3 Glacier Deep Archive:</b> Long-term archival storage.</li>
-</ul>
-</section>
+  <section class="page" id="security">
+    <div class="content-card"><h3>Access Control & Security</h3><p>Amazon S3 provides multiple ways to manage access and protect stored information.</p></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="big">👤</div><h4>IAM Policies</h4><p>Control which AWS identities can perform specific actions.</p></div>
+      <div class="feature"><div class="big">📜</div><h4>Bucket Policies</h4><p>Define access rules for an S3 bucket and its objects.</p></div>
+      <div class="feature"><div class="big">🔒</div><h4>Block Public Access</h4><p>Protect buckets from unintended public exposure.</p></div>
+      <div class="feature"><div class="big">🔑</div><h4>Encryption</h4><p>Protect data at rest using supported encryption options.</p></div>
+      <div class="feature"><div class="big">🛡️</div><h4>Least Privilege</h4><p>Give users only the permissions required for their tasks.</p></div>
+      <div class="feature"><div class="big">📋</div><h4>Access Reviews</h4><p>Review policies and permissions regularly.</p></div>
+    </div>
+    <div class="notice">Security reminder: never publish AWS secret keys, passwords or private credentials in a website or repository.</div>
+  </section>
 
-<section class="section" id="access">
-<h2>🔐 S3 Access Control</h2>
-<p>Amazon S3 provides ways to control who can access buckets and objects.</p>
-<ul>
-<li>IAM policies</li>
-<li>Bucket policies</li>
-<li>Block Public Access settings</li>
-<li>Access permissions</li>
-</ul>
-<div class="note">Security tip: Keep Block Public Access enabled unless public access is specifically required and carefully configured. Never expose private files or credentials.</div>
-</section>
+  <section class="page" id="hosting">
+    <div class="content-card"><h3>Static Website Hosting</h3><p>Amazon S3 can host static website files such as HTML, CSS and JavaScript. A real S3 deployment requires an AWS bucket and hosting configuration.</p></div>
+    <div class="card">
+      <div class="section-head"><h3>Deployment Workflow</h3><span class="tag orange">Learning Guide</span></div>
+      <div class="activity-row"><span class="activity-icon">01</span><div><strong>Create an S3 bucket</strong><small>Choose a globally unique bucket name and region.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">02</span><div><strong>Upload website files</strong><small>Prepare index.html, CSS and JavaScript files.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">03</span><div><strong>Configure website hosting</strong><small>Set index.html as the index document.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">04</span><div><strong>Review access and security</strong><small>Understand public access settings and CloudFront options.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">05</span><div><strong>Test the website endpoint</strong><small>Verify the deployed website using the correct endpoint.</small></div></div>
+    </div>
+    <div class="notice">Current project preview is hosted with GitHub Pages, not Amazon S3. S3 deployment is not yet verified.</div>
+  </section>
 
-<section class="section" id="hosting">
-<h2>🌐 Static Website Hosting</h2>
-<p>Amazon S3 can host static websites containing HTML, CSS, JavaScript and images.</p>
-<p>Typical steps: Create a bucket → Upload website files → Configure static website hosting → Set appropriate access → Test the website endpoint.</p>
-<div class="note">This is a learning explanation. This portfolio is not yet deployed on Amazon S3.</div>
-</section>
+  <section class="page" id="docs">
+    <div class="content-card"><h3>CloudVault Documentation</h3><p>Learning resources prepared for the Amazon S3 and Cloud Storage project.</p></div>
+    <div class="card">
+      <div class="activity-row"><span class="activity-icon">📘</span><div><strong>S3 Bucket Setup</strong><small>Bucket creation and configuration guide.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">📦</span><div><strong>S3 Object Management</strong><small>Object upload and management concepts.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">◈</span><div><strong>S3 Storage Classes</strong><small>Storage tiers and selection guidance.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">🔐</span><div><strong>S3 Access Control</strong><small>IAM, bucket policies and security.</small></div></div>
+      <div class="activity-row"><span class="activity-icon">🌐</span><div><strong>Static Website Hosting</strong><small>Website deployment learning guide.</small></div></div>
+    </div>
+  </section>
 
-<section class="section" id="evidence">
-<h2>📄 Project Documentation</h2>
-<p>Project topics covered:</p>
-<ul>
-<li>Amazon S3 bucket concepts</li>
-<li>Object upload and management</li>
-<li>Storage classes</li>
-<li>Access control fundamentals</li>
-<li>Static website hosting process</li>
-</ul>
-<div class="note">Add genuine screenshots and results after completing the corresponding steps in your AWS account.</div>
-</section>
-
-<footer>
-Created by J. Lathika Sri | CloudVault – Amazon S3 Learning Project
-</footer>
+  <footer>© 2026 CloudVault · Created by J. Lathika Sri · Educational Project</footer>
 </main>
 </div>
+
+<script>
+const titles={
+ dashboard:"Dashboard Overview",
+ buckets:"S3 Bucket Management",
+ objects:"Object Management",
+ storage:"Storage Classes",
+ security:"Access Control & Security",
+ hosting:"Website Hosting",
+ docs:"Project Documentation"
+};
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add("active");
+ const nav=document.querySelector('[data-page="'+id+'"]');
+ if(nav)nav.classList.add("active");
+ document.getElementById("pageTitle").textContent=titles[id];
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-item").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+document.getElementById("fileInput").addEventListener("change",function(){
+ const file=this.files[0];
+ document.getElementById("fileName").textContent=file
+ ? "Selected: "+file.name+" ("+(file.size/1024).toFixed(1)+" KB)"
+ : "No file selected";
+});
+</script>
 </body>
 </html>
