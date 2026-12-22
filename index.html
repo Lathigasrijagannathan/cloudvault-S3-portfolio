@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudVault | Amazon S3 Portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#14284c}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#10264b;color:white;padding:25px 15px;flex-shrink:0}
+.logo{text-align:center;font-size:30px;font-weight:bold;color:#fff}
+.logo span{color:#ff9900}
+.brand{text-align:center;color:#c8d8f5;margin:10px 0 35px}
+nav a{display:block;padding:14px;color:white;text-decoration:none;border-radius:9px;margin:6px 0;font-weight:bold}
+nav a:hover,nav a.active{background:#246fe5}
+main{flex:1;padding:24px;min-width:0}
+.top{text-align:right;font-weight:bold;margin-bottom:18px}
+.hero{background:linear-gradient(110deg,#10264b,#075bb4);color:white;padding:35px;border-radius:16px}
+.hero h1{font-size:35px;margin:0 0 10px}
+.hero p{font-size:18px;line-height:1.5}
+.hero button{background:#ff9900;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.card{background:white;padding:22px 14px;border-radius:13px;text-align:center;border:1px solid #dce5f3;box-shadow:0 4px 12px #14284c0d}
+.icon{font-size:34px}
+.card h3{margin:10px 0}
+.card p{color:#5b6b83;line-height:1.5;font-size:14px}
+.section{background:white;padding:22px;border-radius:13px;margin:18px 0;border:1px solid #dce5f3;scroll-margin-top:15px}
+.section h2{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.tag{display:inline-block;background:#eaf2ff;padding:8px 12px;border-radius:20px;margin:5px;font-size:13px;font-weight:bold}
+.note{background:#fff4dd;border-left:4px solid #ff9900;padding:13px;border-radius:7px;line-height:1.6}
+ul{line-height:1.9}
+footer{background:#10264b;color:white;text-align:center;padding:20px;margin:20px -24px -24px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.layout{display:block}.sidebar{width:100%;padding:15px}
+nav{display:flex;overflow-x:auto}nav a{white-space:nowrap}
+main{padding:12px}.hero{padding:22px}.hero h1{font-size:27px}
+.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+footer{margin:20px -12px -12px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">☁ Cloud<span>Vault</span></div>
+<div class="brand">Amazon S3 & Cloud Storage</div>
+<nav>
+<a class="active" href="#dashboard">🏠 Dashboard</a>
+<a href="#buckets">🪣 S3 Buckets</a>
+<a href="#objects">📁 Objects</a>
+<a href="#storage">💾 Storage Classes</a>
+<a href="#access">🔐 Access Control</a>
+<a href="#hosting">🌐 Website Hosting</a>
+<a href="#evidence">📄 Documentation</a>
+</nav>
+</aside>
+
+<main>
+<div class="top">👤 Lathika Sri</div>
+
+<section class="hero" id="dashboard">
+<h1>Welcome to CloudVault! ☁</h1>
+<p>Explore Amazon S3, secure cloud storage, object management and static website hosting.</p>
+<button onclick="document.getElementById('buckets').scrollIntoView({behavior:'smooth'})">Explore S3 →</button>
+</section>
+
+<section class="cards">
+<div class="card"><div class="icon">🪣</div><h3>S3 Buckets</h3><p>Learn how buckets organize cloud objects.</p></div>
+<div class="card"><div class="icon">📁</div><h3>Objects</h3><p>Understand files, keys and metadata.</p></div>
+<div class="card"><div class="icon">💾</div><h3>Storage Classes</h3><p>Choose storage based on access needs.</p></div>
+<div class="card"><div class="icon">🔐</div><h3>Access Control</h3><p>Explore secure permissions and policies.</p></div>
+</section>
+
+<div class="grid">
+<section class="section" id="buckets">
+<h2>🪣 Amazon S3 Buckets</h2>
+<p>Amazon Simple Storage Service (S3) is an object storage service. A bucket is a container used to store objects.</p>
+<span class="tag">Bucket Name</span><span class="tag">AWS Region</span><span class="tag">Versioning</span>
+</section>
+
+<section class="section" id="objects">
+<h2>📁 S3 Objects</h2>
+<p>An object is the data stored in S3. It includes the file data, object key and metadata.</p>
+<ul><li>Images and documents</li><li>Videos and backups</li><li>Website files</li></ul>
+</section>
+</div>
+
+<section class="section" id="storage">
+<h2>💾 Amazon S3 Storage Classes</h2>
+<p>Different storage classes help balance access frequency, availability and storage cost.</p>
+<ul>
+<li><b>S3 Standard:</b> Frequently accessed data.</li>
+<li><b>S3 Intelligent-Tiering:</b> Data with changing access patterns.</li>
+<li><b>S3 Standard-IA:</b> Infrequently accessed data.</li>
+<li><b>S3 One Zone-IA:</b> Infrequently accessed, re-creatable data stored in one Availability Zone.</li>
+<li><b>S3 Glacier Instant Retrieval:</b> Archive data needing immediate access.</li>
+<li><b>S3 Glacier Flexible Retrieval:</b> Archive data with flexible retrieval times.</li>
+<li><b>S3 Glacier Deep Archive:</b> Long-term archival storage.</li>
+</ul>
+</section>
+
+<section class="section" id="access">
+<h2>🔐 S3 Access Control</h2>
+<p>Amazon S3 provides ways to control who can access buckets and objects.</p>
+<ul>
+<li>IAM policies</li>
+<li>Bucket policies</li>
+<li>Block Public Access settings</li>
+<li>Access permissions</li>
+</ul>
+<div class="note">Security tip: Keep Block Public Access enabled unless public access is specifically required and carefully configured. Never expose private files or credentials.</div>
+</section>
+
+<section class="section" id="hosting">
+<h2>🌐 Static Website Hosting</h2>
+<p>Amazon S3 can host static websites containing HTML, CSS, JavaScript and images.</p>
+<p>Typical steps: Create a bucket → Upload website files → Configure static website hosting → Set appropriate access → Test the website endpoint.</p>
+<div class="note">This is a learning explanation. This portfolio is not yet deployed on Amazon S3.</div>
+</section>
+
+<section class="section" id="evidence">
+<h2>📄 Project Documentation</h2>
+<p>Project topics covered:</p>
+<ul>
+<li>Amazon S3 bucket concepts</li>
+<li>Object upload and management</li>
+<li>Storage classes</li>
+<li>Access control fundamentals</li>
+<li>Static website hosting process</li>
+</ul>
+<div class="note">Add genuine screenshots and results after completing the corresponding steps in your AWS account.</div>
+</section>
+
+<footer>
+Created by J. Lathika Sri | CloudVault – Amazon S3 Learning Project
+</footer>
+</main>
+</div>
+</body>
+</html>
